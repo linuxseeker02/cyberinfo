@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags for Responsive Design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WAPT - Web Application Penetration Testing">
+    <meta name="keywords" content="WAPT, Web Application, Penetration Testing, Security, Vulnerabilities">
+    <meta name="author" content="AI-Cyber Learning Project">
+    <title>WAPT - AI-Powered Cybersecurity Learning Hub</title>
+    
+    <!-- Google Fonts for Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===========================
+           GLOBAL STYLES & RESET
+           =========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1729 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Color Variables for Cybersecurity Theme */
+        :root {
+            --dark-blue: #0a0e27;
+            --dark-gray: #1a1f3a;
+            --neon-blue: #00d4ff;
+            --neon-cyan: #00ffff;
+            --accent-purple: #7e3fd4;
+            --light-text: #e0e0e0;
+            --hover-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --glow-effect: 0 0 20px rgba(0, 212, 255, 0.3);
+            --shadow-effect: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===========================
+           HEADER & NAVIGATION
+           =========================== */
+        header {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-effect);
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--hover-transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: var(--hover-transition);
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-effect);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===========================
+           HERO SECTION
+           =========================== */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(126, 63, 212, 0.1) 50%, rgba(0, 212, 255, 0.1) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23007a99" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(126, 63, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan), #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--neon-cyan);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* ===========================
+           MAIN CONTENT SECTION
+           =========================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            background: rgba(26, 31, 58, 0.6);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: var(--hover-transition);
+        }
+
+        .content-section:hover {
+            border-color: var(--neon-blue);
+            box-shadow: var(--glow-effect);
+        }
+
+        .content-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), transparent);
+        }
+
+        .content-section h3 {
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .content-section p {
+            color: var(--light-text);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            margin: 1rem 0;
+            padding-left: 0;
+        }
+
+        .content-section li {
+            color: var(--light-text);
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .vulnerability-card {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            border: 2px solid rgba(255, 100, 100, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            transition: var(--hover-transition);
+        }
+
+        .vulnerability-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-effect);
+        }
+
+        .vulnerability-card h4 {
+            color: #ff6464;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .vulnerability-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(126, 63, 212, 0.05) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: var(--hover-transition);
+        }
+
+        .tool-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-effect);
+        }
+
+        .tool-card h4 {
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tool-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(126, 63, 212, 0.1) 100%);
+            border-left: 4px solid var(--neon-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box strong {
+            color: var(--neon-cyan);
+        }
+
+        /* ===========================
+           FOOTER
+           =========================== */
+        footer {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            border-top: 2px solid var(--neon-blue);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: var(--hover-transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--neon-blue);
+            text-shadow: var(--glow-effect);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===========================
+           ANIMATIONS
+           =========================== */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN
+           =========================== */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .content-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .content-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                display: block;
+            }
+
+            .hero {
+                padding: 2.5rem 1rem;
+                margin-top: 140px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .content-section h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================
+         HEADER & NAVIGATION
+         =========================== -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i> AI-Cyber Hub
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vapt.html">VAPT</a></li>
+                    <li><a href="wapt.html">WAPT</a></li>
+                    <li><a href="Networking.html">Networking</a></li>
+                    <li><a href="ai-security.html">AI Security</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===========================
+         HERO SECTION
+         =========================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Web Application Penetration Testing</h1>
+            <p>Identify and Exploit Web Application Vulnerabilities</p>
+        </div>
+    </section>
+
+    <!-- ===========================
+         MAIN CONTENT
+         =========================== -->
+    <main>
+        <!-- What is WAPT Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-code"></i> What is WAPT?</h2>
+            <p>
+                Web Application Penetration Testing (WAPT) is a specialized security testing methodology focused on 
+                identifying vulnerabilities in web applications. Unlike general VAPT which tests entire IT infrastructure, 
+                WAPT specifically targets the application layer, including web services, APIs, and web interfaces.
+            </p>
+            <p>
+                WAPT simulates real-world attacks to identify how attackers could exploit weaknesses in web applications 
+                to gain unauthorized access, steal data, manipulate information, or disrupt services. This testing is 
+                critical as web applications are the primary attack vector for modern cybercriminals.
+            </p>
+        </section>
+
+        <!-- Importance Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-exclamation-triangle"></i> Importance of Web Application Security</h2>
+            
+            <ul>
+                <li><strong>Primary Attack Vector:</strong> 90% of data breaches target web applications and APIs</li>
+                <li><strong>Business Impact:</strong> Compromised web applications expose sensitive business data and customer information</li>
+                <li><strong>Regulatory Compliance:</strong> GDPR, HIPAA, PCI-DSS require regular web application security testing</li>
+                <li><strong>Customer Trust:</strong> Security breaches damage brand reputation and customer confidence</li>
+                <li><strong>Financial Loss:</strong> Data breaches and ransomware attacks result in significant financial damages</li>
+                <li><strong>Continuity:</strong> Web applications are critical to business operations and must remain available</li>
+                <li><strong>Rapid Development:</strong> Agile development cycles make security vulnerabilities more likely</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Key Fact:</strong> Web applications are compromised an average of 3 times per year, making regular 
+                security testing essential for any organization with a web presence.
+            </div>
+        </section>
+
+        <!-- Common Vulnerabilities Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-bug"></i> Common Web Application Vulnerabilities</h2>
+            
+            <!-- SQL Injection -->
+            <div class="vulnerability-card">
+                <h4>1. SQL Injection (SQLi)</h4>
+                <p>
+                    <strong>Description:</strong> Attackers inject malicious SQL code into input fields to manipulate database queries. 
+                    This allows unauthorized data access, modification, or deletion. SQL injection is one of the most dangerous 
+                    and common web vulnerabilities.
+                </p>
+                <p>
+                    <strong>Example:</strong> Entering <code>' OR '1'='1</code> in a login form to bypass authentication.
+                </p>
+                <p>
+                    <strong>Prevention:</strong> Use parameterized queries, prepared statements, and input validation.
+                </p>
+            </div>
+
+            <!-- Cross-Site Scripting -->
+            <div class="vulnerability-card">
+                <h4>2. Cross-Site Scripting (XSS)</h4>
+                <p>
+                    <strong>Description:</strong> Attackers inject malicious JavaScript code that executes in users' browsers. 
+                    XSS can steal cookies, session tokens, and user data. There are three types: Stored, Reflected, and DOM-based.
+                </p>
+                <p>
+                    <strong>Example:</strong> Injecting <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> in comment fields.
+                </p>
+                <p>
+                    <strong>Prevention:</strong> Sanitize input, use Content Security Policy (CSP), and escape output.
+                </p>
+            </div>
+
+            <!-- Cross-Site Request Forgery -->
+            <div class="vulnerability-card">
+                <h4>3. Cross-Site Request Forgery (CSRF)</h4>
+                <p>
+                    <strong>Description:</strong> Attackers trick authenticated users into performing unwanted actions on behalf 
+                    of the attacker. CSRF exploits the trust that websites have in a user's browser.
+                </p>
+                <p>
+                    <strong>Example:</strong> Forcing a user to transfer funds by visiting a malicious website while logged into their bank.
+                </p>
+                <p>
+                    <strong>Prevention:</strong> Use CSRF tokens, SameSite cookies, and verify request origins.
+                </p>
+            </div>
+
+            <!-- Authentication Bypass -->
+            <div class="vulnerability-card">
+                <h4>4. Authentication Bypass</h4>
+                <p>
+                    <strong>Description:</strong> Attackers exploit flaws in authentication mechanisms to gain access without valid credentials. 
+                    This includes weak password policies, session fixation, and insecure password reset functions.
+                </p>
+                <p>
+                    <strong>Example:</strong> Accessing admin panel by modifying URL parameters or manipulating session cookies.
+                </p>
+                <p>
+                    <strong>Prevention:</strong> Implement strong authentication, MFA, secure session management, and account lockout policies.
+                </p>
+            </div>
+
+            <!-- Broken Access Control -->
+            <div class="vulnerability-card">
+                <h4>5. Broken Access Control</h4>
+                <p>
+                    <strong>Description:</strong> Attackers access resources or functions they're not authorized to use. 
+                    Includes vertical privilege escalation (regular user to admin) and horizontal (accessing other users' data).
+                </p>
+                <p>
+                    <strong>Example:</strong> Changing user ID in URL to access another user's profile.
+                </p>
+                <p>
+                    <strong>Prevention:</strong> Implement proper authorization checks, principle of least privilege, and access logging.
+                </p>
+            </div>
+
+            <!-- Insecure Deserialization -->
+            <div class="vulnerability-card">
+                <h4>6. Insecure Deserialization</h4>
+                <p>
+                    <strong>Description:</strong> Applications deserialize untrusted data, allowing attackers to execute arbitrary code. 
+                    This is particularly dangerous in Java, Python, and Ruby applications.
+                </p>
+                <p>
+                    <strong>Example:</strong> Crafted serialized object exploits deserialization to achieve remote code execution.
+                </p>
+                <p>
+                    <strong>Prevention:</strong> Use secure serialization formats, validate input, and use integrity checking.
+                </p>
+            </div>
+        </section>
+
+        <!-- Testing Tools Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-toolbox"></i> WAPT Testing Tools</h2>
+            
+            <div class="tools-grid">
+                <!-- Burp Suite -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-code"></i> Burp Suite</h4>
+                    <p>
+                        Industry-leading web application security testing platform. Provides manual and automated scanning, 
+                        proxy capabilities, and exploitation features. Available in Community and Professional editions.
+                    </p>
+                </div>
+
+                <!-- OWASP ZAP -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-lock-open"></i> OWASP ZAP</h4>
+                    <p>
+                        Open-source web application security scanner. Free alternative to commercial tools with active 
+                        community support. Good for automated vulnerability scanning and API testing.
+                    </p>
+                </div>
+
+                <!-- Nikto -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-search"></i> Nikto</h4>
+                    <p>
+                        Open-source web server scanner. Identifies outdated servers, dangerous files, misconfigurations, 
+                        and other security issues. Command-line tool for quick web server assessments.
+                    </p>
+                </div>
+
+                <!-- SQLMap -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-database"></i> SQLMap</h4>
+                    <p>
+                        Automated SQL injection detection and exploitation tool. Identifies SQL injection vulnerabilities 
+                        and extracts data from databases. Used for comprehensive SQLi testing.
+                    </p>
+                </div>
+
+                <!-- WAPT Tools -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-code"></i> Acunetix</h4>
+                    <p>
+                        Commercial web application vulnerability scanner. Advanced scanning capabilities, API security testing, 
+                        and compliance reporting. Enterprise-grade solution.
+                    </p>
+                </div>
+
+                <!-- Nessus -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-search"></i> Fortify WebInspect</h4>
+                    <p>
+                        Commercial dynamic application security testing tool. Identifies vulnerabilities in web and mobile 
+                        applications. Integrates with development pipelines for continuous security.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prevention Techniques Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-shield-alt"></i> Web Application Security Prevention Techniques</h2>
+            
+            <h3>Secure Coding Practices</h3>
+            <ul>
+                <li><strong>Input Validation:</strong> Validate and sanitize all user input on both client and server side</li>
+                <li><strong>Output Encoding:</strong> Encode output to prevent XSS attacks</li>
+                <li><strong>Prepared Statements:</strong> Use parameterized queries to prevent SQL injection</li>
+                <li><strong>Error Handling:</strong> Don't expose sensitive error information to users</li>
+            </ul>
+
+            <h3>Authentication & Authorization</h3>
+            <ul>
+                <li><strong>Strong Passwords:</strong> Enforce strong password policies with complexity requirements</li>
+                <li><strong>Multi-Factor Authentication:</strong> Implement MFA for sensitive accounts</li>
+                <li><strong>Session Management:</strong> Secure session tokens, use secure cookies, implement timeout</li>
+                <li><strong>Least Privilege:</strong> Grant minimum necessary permissions to users and applications</li>
+            </ul>
+
+            <h3>Security Headers & Protocols</h3>
+            <ul>
+                <li><strong>HTTPS/TLS:</strong> Use SSL/TLS encryption for all communications</li>
+                <li><strong>HSTS:</strong> HTTP Strict Transport Security to enforce HTTPS</li>
+                <li><strong>CSP:</strong> Content Security Policy to prevent XSS attacks</li>
+                <li><strong>X-Frame-Options:</strong> Prevent clickjacking attacks</li>
+            </ul>
+
+            <h3>Regular Security Practices</h3>
+            <ul>
+                <li><strong>Regular Testing:</strong> Conduct periodic penetration testing and vulnerability scanning</li>
+                <li><strong>Code Review:</strong> Peer code reviews with security focus</li>
+                <li><strong>Dependency Updates:</strong> Keep frameworks and libraries updated</li>
+                <li><strong>Security Training:</strong> Train developers on secure coding practices</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>OWASP Top 10:</strong> Follow OWASP guidelines to address the most critical web application security risks.
+            </div>
+        </section>
+    </main>
+
+    <!-- ===========================
+         FOOTER
+         =========================== -->
+    <footer id="contact">
+        <div class="footer-container">
+            <!-- Project Info -->
+            <div class="footer-section">
+                <h5>Project Information</h5>
+                <p><strong>Project Name:</strong> AI-Powered Cybersecurity Learning Hub</p>
+                <p><strong>Course:</strong> Cybersecurity and Advanced Networking</p>
+                <p><strong>Year:</strong> 2026</p>
+            </div>
+
+            <!-- Student Info -->
+            <div class="footer-section">
+                <h5>Student Details</h5>
+                <p><strong>Student Name:</strong> [Your Name]</p>
+                <p><strong>College Name:</strong> [Your College Name]</p>
+                <p><strong>Email:</strong> student@college.edu</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h5>Quick Links</h5>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="wapt.html">WAPT</a></p>
+                <p><a href="career/Roadmap.html">Roadmap</a></p>
+                <p><a href="placement/Interview Question.html">Interview Prep</a></p>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h5>Contact</h5>
+                <p><i class="fas fa-envelope"></i> Email: contact@aicyberhub.edu</p>
+                <p><i class="fas fa-phone"></i> Phone: +1 (XXX) XXX-XXXX</p>
+                <p><i class="fas fa-map-marker-alt"></i> Location: [City, Country]</p>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI-Powered Cybersecurity Learning Hub. All rights reserved.</p>
+            <p>Built with <i class="fas fa-heart" style="color: #ff0066;"></i> using AI and Modern Web Technologies</p>
+            <p>Designed for Educational Purposes | College Project</p>
+        </div>
+    </footer>
+
+    <!-- ===========================
+         JAVASCRIPT FOR INTERACTIVITY
+         =========================== -->
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Mobile menu toggle functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.style.display = 'none';
+            });
+        });
+
+        // Scroll effect on header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll <= 0) {
+                header.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.boxShadow = '0 10px 40px rgba(0, 212, 255, 0.2)';
+            }
+        });
+
+        console.log('%c WAPT - Cybersecurity Learning Page', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>

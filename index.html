@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags for Responsive Design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Cybersecurity Learning Hub - Educational resources for VAPT, WAPT, and Networking">
+    <meta name="keywords" content="Cybersecurity, VAPT, WAPT, Networking, AI, Learning">
+    <meta name="author" content="AI-Cyber Learning Project">
+    <title>AI-Powered Cybersecurity Learning Hub</title>
+    
+    <!-- Google Fonts for Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===========================
+           GLOBAL STYLES & RESET
+           =========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1729 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Color Variables for Cybersecurity Theme */
+        :root {
+            --dark-blue: #0a0e27;
+            --dark-gray: #1a1f3a;
+            --neon-blue: #00d4ff;
+            --neon-cyan: #00ffff;
+            --accent-purple: #7e3fd4;
+            --light-text: #e0e0e0;
+            --hover-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --glow-effect: 0 0 20px rgba(0, 212, 255, 0.3);
+            --shadow-effect: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===========================
+           HEADER & NAVIGATION
+           =========================== */
+        header {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-effect);
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--hover-transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: var(--hover-transition);
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-effect);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===========================
+           HERO SECTION
+           =========================== */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(126, 63, 212, 0.1) 50%, rgba(0, 212, 255, 0.1) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23007a99" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background elements */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(126, 63, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan), #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--neon-cyan);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-subtitle-small {
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--hover-transition);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.8), 0 10px 30px rgba(0, 212, 255, 0.4);
+            background: linear-gradient(135deg, var(--neon-cyan), #00ffff);
+        }
+
+        /* ===========================
+           ABOUT SECTION
+           =========================== */
+        .about {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 212, 255, 0.05) 50%, transparent 100%);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: rgba(26, 31, 58, 0.8);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: var(--hover-transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: var(--glow-effect);
+            background: rgba(26, 31, 58, 0.95);
+        }
+
+        .about-card h3 {
+            color: var(--neon-cyan);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .about-card p {
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        /* ===========================
+           TOPICS SECTION (CARDS)
+           =========================== */
+        .topics {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, rgba(0, 212, 255, 0.05) 0%, transparent 100%);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.9) 0%, rgba(0, 212, 255, 0.05) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--hover-transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: var(--hover-transition);
+        }
+
+        .topic-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.3),
+                        inset 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .topic-card:hover::before {
+            left: 100%;
+        }
+
+        .topic-icon {
+            font-size: 3rem;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .topic-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .topic-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .topic-card li {
+            color: var(--light-text);
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .topic-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .card-link {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--hover-transition);
+            display: inline-block;
+        }
+
+        .card-link:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-effect);
+        }
+
+        /* ===========================
+           FEATURES SECTION
+           =========================== */
+        .features {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(126, 63, 212, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(26, 31, 58, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: var(--hover-transition);
+        }
+
+        .feature-item:hover {
+            background: rgba(26, 31, 58, 0.9);
+            border-color: var(--neon-blue);
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .feature-item p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        /* ===========================
+           FOOTER
+           =========================== */
+        footer {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            border-top: 2px solid var(--neon-blue);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: var(--hover-transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--neon-blue);
+            text-shadow: var(--glow-effect);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===========================
+           ANIMATIONS
+           =========================== */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Intersection Observer Animation */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN
+           =========================== */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about,
+            .topics,
+            .features {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-grid,
+            .topics-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                display: block;
+            }
+
+            .hero {
+                padding: 2.5rem 1rem;
+                margin-top: 140px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .topic-card,
+            .about-card,
+            .feature-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================
+         HEADER & NAVIGATION
+         =========================== -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i> AI-Cyber Learning Hub
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#topics">Topics</a></li>
+                    <li><a href="career/Roadmap.html" target="_blank" rel="noopener noreferrer">Career</a></li>
+                    <li><a href="placement/Interview%20Question.html" target="_blank" rel="noopener noreferrer">Interviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===========================
+         HERO SECTION
+         =========================== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>AI-Powered Cybersecurity Learning Hub</h1>
+            <p class="hero-subtitle-small">Complete Learning Platform for Modern Cybersecurity Professionals</p>
+            <div class="hero-subtitle">
+                <p>
+                    Master VAPT, WAPT, advanced networking (CCNA-aligned), AI in cybersecurity, career development, 
+                    and ace your interviews. Our comprehensive platform combines cutting-edge AI-generated content with 
+                    professional resources to accelerate your cybersecurity journey.
+                </p>
+            </div>
+            <button class="cta-button" onclick="document.getElementById('topics').scrollIntoView({behavior: 'smooth'})">
+                Explore Courses <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===========================
+         ABOUT SECTION
+         =========================== -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <h2 class="section-title">About This Project</h2>
+            <div class="about-grid">
+                <!-- Purpose Card -->
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-lightbulb"></i> Project Purpose</h3>
+                    <p>
+                        This website demonstrates how modern web development can leverage Artificial Intelligence 
+                        to create professional, responsive, and interactive educational platforms efficiently. 
+                        It combines cutting-edge web technologies with cybersecurity education.
+                    </p>
+                </div>
+
+                <!-- AI Benefits Card -->
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-robot"></i> How AI Helps</h3>
+                    <p>
+                        Artificial Intelligence accelerates web development by automating code generation, design creation, 
+                        and content organization. It enables rapid prototyping, maintains code consistency, and ensures 
+                        accessibility standards while reducing development time significantly.
+                    </p>
+                </div>
+
+                <!-- Benefits for Students Card -->
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-graduation-cap"></i> Student Benefits</h3>
+                    <p>
+                        Cybersecurity students gain practical knowledge through interactive content, real-world examples, 
+                        and hands-on learning resources. The platform provides comprehensive coverage of VAPT, WAPT, 
+                        and networking fundamentals essential for industry careers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         TOPICS SECTION (CARDS)
+         =========================== -->
+    <section class="topics" id="topics">
+        <div class="section-container">
+            <h2 class="section-title">Learning Topics</h2>
+            <div class="topics-grid">
+                <!-- VAPT Card -->
+                <div class="topic-card fade-in" id="vapt">
+                    <div class="topic-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>VAPT</h3>
+                    <p style="color: var(--neon-cyan); font-weight: 600; margin-bottom: 1rem;">
+                        Vulnerability Assessment & Penetration Testing
+                    </p>
+                    <ul>
+                        <li><strong>Definition:</strong> Systematic testing to identify security weaknesses</li>
+                        <li><strong>Importance:</strong> Critical for compliance and risk management</li>
+                        <li><strong>Tools:</strong> Nmap, Metasploit, Burp Suite, Nessus</li>
+                    </ul>
+                    <a href="vapt.html" class="card-link">Learn More →</a>
+                </div>
+
+                <!-- WAPT Card -->
+                <div class="topic-card fade-in" id="wapt">
+                    <div class="topic-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>WAPT</h3>
+                    <p style="color: var(--neon-cyan); font-weight: 600; margin-bottom: 1rem;">
+                        Web Application Penetration Testing
+                    </p>
+                    <ul>
+                        <li><strong>Definition:</strong> Testing web applications for security flaws</li>
+                        <li><strong>Importance:</strong> Protects against web-based attacks</li>
+                        <li><strong>Vulnerabilities:</strong> SQL Injection, XSS, CSRF, Authentication issues</li>
+                    </ul>
+                    <a href="wapt.html" class="card-link">Learn More →</a>
+                </div>
+
+                <!-- Networking Card -->
+                <div class="topic-card fade-in" id="networking">
+                    <div class="topic-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Networking Fundamentals</h3>
+                    <p style="color: var(--neon-cyan); font-weight: 600; margin-bottom: 1rem;">
+                        CCNA-Aligned Comprehensive Networking Portal
+                    </p>
+                    <ul>
+                        <li><strong>OSI & TCP/IP Models:</strong> Complete protocol framework understanding</li>
+                        <li><strong>IP Routing & Subnetting:</strong> Network design and implementation</li>
+                        <li><strong>Advanced Protocols:</strong> HTTP, DNS, DHCP, SSH, SNMP, NTP, FTP</li>
+                        <li><strong>Network Security:</strong> Firewalls, VPNs, IDS/IPS, Zero Trust</li>
+                        <li><strong>Packet Analysis:</strong> Wireshark labs and network diagnostics</li>
+                        <li><strong>CCNA Roadmap:</strong> Certification path and career progression</li>
+                    </ul>
+                    <a href="networking/index.html" class="card-link">Explore Networking Portal →</a>
+                </div>
+
+                <!-- AI in Cybersecurity Card -->
+                <div class="topic-card fade-in" id="ai-security">
+                    <div class="topic-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI in Cybersecurity</h3>
+                    <p style="color: var(--neon-cyan); font-weight: 600; margin-bottom: 1rem;">
+                        Artificial Intelligence Applications
+                    </p>
+                    <ul>
+                        <li><strong>Role of AI:</strong> Enhanced threat detection and response</li>
+                        <li><strong>Automation:</strong> Reduces manual security analysis workload</li>
+                        <li><strong>Threat Detection:</strong> ML-based anomaly and intrusion detection</li>
+                    </ul>
+                    <a href="ai-security.html" class="card-link">Learn More →</a>
+                </div>
+
+                <!-- Career Roadmap Card -->
+                <div class="topic-card fade-in" id="career">
+                    <div class="topic-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Career Roadmap</h3>
+                    <p style="color: var(--neon-cyan); font-weight: 600; margin-bottom: 1rem;">
+                        Professional Development Path
+                    </p>
+                    <ul>
+                        <li><strong>Certifications:</strong> CCNA, Security+, CEH pathways</li>
+                        <li><strong>Skill Development:</strong> Industry-aligned competencies</li>
+                        <li><strong>Career Growth:</strong> Roles, salary progression, mentoring</li>
+                    </ul>
+                    <a href="career/Roadmap.html" class="card-link" target="_blank" rel="noopener noreferrer">Explore Roadmap →</a>
+                </div>
+
+                <!-- Interview Preparation Card -->
+                <div class="topic-card fade-in" id="interviews">
+                    <div class="topic-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Interview Prep</h3>
+                    <p style="color: var(--neon-cyan); font-weight: 600; margin-bottom: 1rem;">
+                        Cybersecurity Job Interview Guide
+                    </p>
+                    <ul>
+                        <li><strong>Interview Questions:</strong> 100+ technical and behavioral Q&A</li>
+                        <li><strong>Company Profiles:</strong> Top cybersecurity employers</li>
+                        <li><strong>Preparation Tips:</strong> Resume building and negotiation</li>
+                    </ul>
+                    <a href="placement/Interview%20Question.html" class="card-link" target="_blank" rel="noopener noreferrer">Start Preparation →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         RESOURCES & HIGHLIGHTS SECTION
+         =========================== -->
+    <section class="features">
+        <div class="section-container">
+            <h2 class="section-title">Why Choose Our Platform</h2>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h4>Comprehensive Coverage</h4>
+                    <p>6+ major learning areas including VAPT, WAPT, networking, AI security, career development, and interview preparation</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4>CCNA-Aligned Networking</h4>
+                    <p>10+ pages of advanced networking content with 7-layer OSI model, TCP/IP protocols, routing, and packet analysis</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI-Generated Excellence</h4>
+                    <p>Professional content created with AI technology ensuring up-to-date, relevant, and accurate technical information</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h4>20+ External Resources</h4>
+                    <p>Curated links to OWASP, TryHackMe, Hack The Box, PortSwigger Lab, and other industry-leading platforms</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4>Fully Responsive Design</h4>
+                    <p>Seamless learning experience across all devices - desktop, tablet, and mobile with optimized layouts</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Career-Focused Content</h4>
+                    <p>Interview questions, certification roadmaps, and career progression guides from entry-level to advanced roles</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         PORTAL OVERVIEW SECTION
+         =========================== -->
+    <section class="about">
+        <div class="section-container">
+            <h2 class="section-title">Complete Learning Portal</h2>
+            <div class="about-grid">
+                <!-- Portal Overview -->
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-sitemap"></i> Portal Structure</h3>
+                    <p>
+                        <strong>Unified Platform:</strong> Seamless navigation between all 15+ learning modules covering every aspect of modern cybersecurity education from fundamentals to advanced professional preparation.
+                    </p>
+                </div>
+
+                <!-- Expert Content -->
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-lightbulb"></i> Expert Knowledge</h3>
+                    <p>
+                        <strong>Industry Standards:</strong> All content aligns with CCNA certification standards, OWASP best practices, and current cybersecurity threat landscape information.
+                    </p>
+                </div>
+
+                <!-- Practical Skills -->
+                <div class="about-card fade-in">
+                    <h3><i class="fas fa-tools"></i> Hands-On Resources</h3>
+                    <p>
+                        <strong>Practical Labs:</strong> Direct access to TryHackMe, Hack The Box, Burp Suite, and Wireshark resources for hands-on learning and skill verification.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         FOOTER
+         =========================== -->
+    <footer id="contact">
+        <div class="footer-container">
+            <!-- Main Courses -->
+            <div class="footer-section">
+                <h5>Main Topics</h5>
+                <p><a href="vapt.html" target="_blank" rel="noopener noreferrer">VAPT (Vulnerability Assessment)</a></p>
+                <p><a href="wapt.html" target="_blank" rel="noopener noreferrer">WAPT (Web Application Testing)</a></p>
+                <p><a href="ai-security.html" target="_blank" rel="noopener noreferrer">AI in Cybersecurity</a></p>
+            </div>
+
+            <!-- Networking Portal -->
+            <div class="footer-section">
+                <h5>Networking Portal (10+ Pages)</h5>
+                <p><a href="networking/index.html" target="_blank" rel="noopener noreferrer">Portal Home</a></p>
+                <p><a href="networking/networking-fundamentals.html" target="_blank" rel="noopener noreferrer">Fundamentals</a></p>
+                <p><a href="networking/osi-model.html" target="_blank" rel="noopener noreferrer">OSI Model</a></p>
+                <p><a href="networking/tcp-ip-enhanced.html" target="_blank" rel="noopener noreferrer">TCP/IP (Enhanced)</a></p>
+                <p><a href="networking/protocols.html" target="_blank" rel="noopener noreferrer">Protocols</a></p>
+                <p><a href="networking/network-devices.html" target="_blank" rel="noopener noreferrer">Network Devices</a></p>
+                <p><a href="networking/network-security.html" target="_blank" rel="noopener noreferrer">Network Security</a></p>
+                <p><a href="networking/attacks.html" target="_blank" rel="noopener noreferrer">Network Attacks</a></p>
+                <p><a href="networking/packet-analysis.html" target="_blank" rel="noopener noreferrer">Packet Analysis</a></p>
+                <p><a href="networking/ccna-roadmap.html" target="_blank" rel="noopener noreferrer">CCNA Roadmap</a></p>
+                <p><a href="networking/resources.html" target="_blank" rel="noopener noreferrer">Resources</a></p>
+            </div>
+
+            <!-- Career & Placement -->
+            <div class="footer-section">
+                <h5>Career & Placement</h5>
+                <p><a href="career/Roadmap.html" target="_blank" rel="noopener noreferrer">Career Roadmap</a></p>
+                <p><a href="placement/Interview%20Question.html" target="_blank" rel="noopener noreferrer">Interview Q&A</a></p>
+                <p><strong style="color: var(--neon-cyan);">Certifications:</strong></p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">CCNA, Security+, CEH, OSCP</p>
+            </div>
+
+            <!-- Project Information -->
+            <div class="footer-section">
+                <h5>Project Details</h5>
+                <p><strong>Name:</strong> AI-Cyber Learning Hub</p>
+                <p><strong>Type:</strong> Educational Platform</p>
+                <p><strong>Student:</strong> KANHAIYA KUMAR YADAV</p>
+                <p><strong>College:</strong> BRAINWARE UNIVERSITY</p>
+                <p><strong>Email:</strong> <a href="mailto:rajbwu@proton.me">rajbwu@proton.me</a></p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="footer-section">
+                <h5>Quick Access</h5>
+                <p><a href="#home">⬆️ Back to Top</a></p>
+                <p><a href="#topics">📚 Explore Topics</a></p>
+                <p><a href="career/Roadmap.html" target="_blank" rel="noopener noreferrer">🎯 Career Path</a></p>
+                <p><a href="placement/Interview%20Question.html" target="_blank" rel="noopener noreferrer">💼 Interview Prep</a></p>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI-Powered Cybersecurity Learning Hub. All rights reserved.</p>
+            <p style="margin: 0.5rem 0;"><strong>Complete Platform Stats:</strong> 15+ Learning Pages | 40+ External Resources | 100+ Interview Q&A | CCNA-Aligned Content</p>
+            <p>Built with <i class="fas fa-heart" style="color: #ff0066;"></i> using AI Technology | Modern Web Standards | Responsive Design</p>
+            <p style="font-size: 0.85rem; margin-top: 1rem; color: rgba(224, 224, 224, 0.7);">Designed for Educational Excellence | Industry-Standard Curriculum | Career-Ready Professional Development</p>
+        </div>
+    </footer>
+
+    <!-- ===========================
+         JAVASCRIPT FOR INTERACTIVITY
+         =========================== -->
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.style.display = 'none';
+            });
+        });
+
+        // Add hover effect on topic cards
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Scroll effect - change header on scroll
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll <= 0) {
+                header.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.boxShadow = '0 10px 40px rgba(0, 212, 255, 0.2)';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Counter animation for stats (optional enhancement)
+        function animateCounter(element, target, duration = 2000) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Log page load
+        console.log('%c AI-Powered Cybersecurity Learning Hub', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+        console.log('%c Educational Platform Built with AI', 'color: #00ffff; font-size: 12px;');
+    </script>
+</body>
+</html>
+
+        <p>
+
+        </p>
+    </section>
+
+
+    </section>
+
+</main>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Application Architecture — AI Cyber Learning</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@300;400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a2d9b6d7f4.js" crossorigin="anonymous" defer></script>
+    <style>
+        :root{
+            --dark-blue:#0a0e27;--dark-gray:#0f1729;--neon-blue:#00d4ff;--neon-cyan:#00ffff;--light-text:#e0e0e0;
+        }
+        html,body{height:100%;margin:0;font-family:Roboto, Arial, sans-serif;background:linear-gradient(135deg,var(--dark-blue),var(--dark-gray));color:var(--light-text)}
+        header{position:fixed;top:0;left:0;right:0;background:rgba(10,14,39,0.7);backdrop-filter:blur(6px);border-bottom:3px solid rgba(0,212,255,0.08);z-index:1000}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+        .logo{font-family:Orbitron, sans-serif;color:var(--neon-cyan);font-weight:900;letter-spacing:1px}
+        nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+        nav a{color:var(--light-text);text-decoration:none;padding:8px 6px;transition:all .2s}
+        nav a:hover{color:var(--neon-blue);text-shadow:0 0 12px rgba(0,212,255,0.12)}
+        .hero{padding-top:110px;padding-bottom:40px;text-align:center}
+        .hero h1{font-family:Orbitron, sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);margin:0;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-blue));-webkit-background-clip:text;color:transparent}
+        .hero p{max-width:900px;margin:16px auto;color:#cfefff}
+        main{padding:30px 0}
+        .content-section{background:rgba(255,255,255,0.03);padding:24px;margin-bottom:20px;border-radius:10px;border:1px solid rgba(0,212,255,0.04)}
+        .content-section h2{color:var(--neon-cyan);margin-top:0}
+        table{width:100%;border-collapse:collapse}
+        table th,table td{padding:10px;border:1px solid rgba(224,224,224,0.06);color:#dfefff}
+        ol,ul{color:#d0eaff}
+        footer{padding:28px 0;margin-top:20px;border-top:1px solid rgba(255,255,255,0.03);color:#bcdff7}
+        .fade-in{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+        @media(max-width:760px){nav ul{display:none} .mobile-toggle{display:block}}
+        .mobile-toggle{display:none;color:var(--light-text);font-size:1.3rem;cursor:pointer}
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav">
+        <div class="logo"><i class="fas fa-shield-alt"></i> AI Cyber Learning</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="vapt.html">VAPT</a></li>
+                <li><a href="wapt.html">WAPT</a></li>
+                <li><a href="Networking.html">Networking</a></li>
+                <li><a href="ai-security.html">AI Security</a></li>
+                <li><a href="web-application-architecture.html" aria-current="page">Web App Architecture</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Web Application Architecture</h1>
+        <p>Learn how modern web systems are structured, how data flows between clients and servers, and how to design secure, scalable web applications — explained for cybersecurity students.</p>
+    </div>
+</section>
+
+<main class="container">
+    <section class="content-section fade-in">
+        <h2>L1 — What is Web Application Architecture?</h2>
+        <p><strong>Definition:</strong> The structural design that defines components, their responsibilities, and how they communicate to deliver web functionality.</p>
+        <p><strong>Explanation:</strong> Covers client, server, storage, network and the rules (protocols, APIs) that connect them. Good architecture enables maintainability, scalability and security.</p>
+        <ul>
+            <li>Example: Online banking — browser UI, web server, application server, secure DB.</li>
+            <li>Advantage: Easier troubleshooting and scaling.</li>
+            <li>Disadvantage: Requires planning and infrastructure.</li>
+        </ul>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L2 — Core Components</h2>
+        <p><strong>Client:</strong> Browser or app that initiates requests.</p>
+        <p><strong>Web Server:</strong> Handles HTTP(S) requests and static assets.</p>
+        <p><strong>Application Server:</strong> Runs business logic and interacts with databases.</p>
+        <p><strong>Database:</strong> Persistent storage for user and application data.</p>
+        <p><strong>Network & Infrastructure:</strong> Load balancers, caches, CDNs, firewalls.</p>
+        <table>
+            <tr><th>Component</th><th>Example</th></tr>
+            <tr><td>Client</td><td>Chrome / Firefox</td></tr>
+            <tr><td>Web Server</td><td>Nginx / Apache</td></tr>
+            <tr><td>Application Server</td><td>Node.js, Tomcat</td></tr>
+            <tr><td>Database</td><td>MySQL, PostgreSQL</td></tr>
+        </table>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L3 — Client-side vs Server-side</h2>
+        <p><strong>Client-side:</strong> UI, input validation, rendering. Untrusted — never assume secure.</p>
+        <p><strong>Server-side:</strong> Authentication, authorization, business logic, secure data handling.</p>
+        <p>Security note: Always validate and authorize on server-side; use HTTPS; never expose secrets to clients.</p>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L4 — Database Design & Security</h2>
+        <p><strong>Best practices:</strong> Principle of least privilege, parameterized queries, encryption at rest & in transit, regular backups.</p>
+        <ul>
+            <li>Use prepared statements to prevent SQL injection.</li>
+            <li>Backups and access controls for recovery and compliance.</li>
+        </ul>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L5 — Architectural Patterns</h2>
+        <p><strong>Three-tier:</strong> Presentation, Application, Data — isolates concerns and improves security.</p>
+        <p><strong>Microservices:</strong> Small services communicating over APIs for scalability and independent deployment.</p>
+        <p>Choose patterns based on team size, scalability needs, and security requirements.</p>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L6 — APIs & Integration</h2>
+        <p>APIs expose functionality. Protect them with authentication (OAuth, API keys), rate-limiting, and input validation. Test with Postman and automated suites.</p>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L7 — Load Balancing, Caching & Performance</h2>
+        <p>Use load balancers to distribute traffic, CDNs for static assets, and caching (Redis, Memcached) to reduce latency and server load.</p>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L8 — Cloud Architecture</h2>
+        <p>Cloud platforms (AWS, Azure, GCP) provide scalable primitives. Secure configuration and shared-responsibility awareness are critical.</p>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L9 — Secure Architecture Principles</h2>
+        <ul>
+            <li>Defense in depth: multiple layers of controls.</li>
+            <li>Least privilege for services and users.</li>
+            <li>Secure defaults, monitoring, and incident response.</li>
+        </ul>
+    </section>
+
+    <section class="content-section fade-in">
+        <h2>L10 — Assessment</h2>
+        <h3>Short Questions</h3>
+        <ol>
+            <li>Define web application architecture.</li>
+            <li>List main components and their roles.</li>
+            <li>Explain client-side security limitations.</li>
+            <li>What are secure database practices?</li>
+            <li>Describe three architectural patterns.</li>
+        </ol>
+        <h3>Long Questions</h3>
+        <ol>
+            <li>Explain how load balancers and caches improve scalability and resilience.</li>
+            <li>Compare three-tier and microservices architectures, including security trade-offs.</li>
+            <li>Describe API security best practices and testing strategies.</li>
+        </ol>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div>AI Cyber Learning — Web Application Architecture</div>
+            <div>Links: <a href="index.html">Home</a> • <a href="vapt.html">VAPT</a> • <a href="wapt.html">WAPT</a> • <a href="Networking.html">Networking</a> • <a href="ai-security.html">AI Security</a> • <a href="career/Roadmap.html">Roadmap</a> • <a href="placement/Interview Question.html">Interview Prep</a></div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Mobile menu toggle (simple)
+const mobileToggle = document.getElementById('mobileToggle');
+mobileToggle && mobileToggle.addEventListener('click', ()=>{
+  const ul = document.querySelector('nav ul');
+  if(ul.style.display==='flex'){ul.style.display='none'}else{ul.style.display='flex';ul.style.flexDirection='column';ul.style.background='rgba(10,14,39,0.95)';ul.style.position='absolute';ul.style.right='20px';ul.style.top='72px';ul.style.padding='12px';ul.style.borderRadius='8px'}
+});
+
+// Intersection Observer for fade-in
+const observer = new IntersectionObserver((entries, obs)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target)}
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

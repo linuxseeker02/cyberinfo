@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags for Responsive Design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VAPT - Vulnerability Assessment and Penetration Testing">
+    <meta name="keywords" content="VAPT, Vulnerability Assessment, Penetration Testing, Security Testing">
+    <meta name="author" content="AI-Cyber Learning Project">
+    <title>VAPT - AI-Powered Cybersecurity Learning Hub</title>
+    
+    <!-- Google Fonts for Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===========================
+           GLOBAL STYLES & RESET
+           =========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1729 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Color Variables for Cybersecurity Theme */
+        :root {
+            --dark-blue: #0a0e27;
+            --dark-gray: #1a1f3a;
+            --neon-blue: #00d4ff;
+            --neon-cyan: #00ffff;
+            --accent-purple: #7e3fd4;
+            --light-text: #e0e0e0;
+            --hover-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --glow-effect: 0 0 20px rgba(0, 212, 255, 0.3);
+            --shadow-effect: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===========================
+           HEADER & NAVIGATION
+           =========================== */
+        header {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-effect);
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--hover-transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: var(--hover-transition);
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-effect);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===========================
+           HERO SECTION
+           =========================== */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(126, 63, 212, 0.1) 50%, rgba(0, 212, 255, 0.1) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23007a99" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(126, 63, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan), #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--neon-cyan);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* ===========================
+           MAIN CONTENT SECTION
+           =========================== */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            margin-bottom: 3rem;
+            background: rgba(26, 31, 58, 0.6);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: var(--hover-transition);
+        }
+
+        .content-section:hover {
+            border-color: var(--neon-blue);
+            box-shadow: var(--glow-effect);
+        }
+
+        .content-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), transparent);
+        }
+
+        .content-section h3 {
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .content-section p {
+            color: var(--light-text);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .content-section ul {
+            list-style: none;
+            margin: 1rem 0;
+            padding-left: 0;
+        }
+
+        .content-section li {
+            color: var(--light-text);
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(126, 63, 212, 0.05) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: var(--hover-transition);
+        }
+
+        .tool-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-effect);
+        }
+
+        .tool-card h4 {
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tool-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(126, 63, 212, 0.1) 100%);
+            border-left: 4px solid var(--neon-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box strong {
+            color: var(--neon-cyan);
+        }
+
+        /* ===========================
+           RESOURCES SECTION
+           =========================== */
+        .resources-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.5) 0%, rgba(126, 63, 212, 0.05) 100%);
+            border-top: 2px solid var(--neon-blue);
+            margin: 3rem 0;
+        }
+
+        .resources-section h2 {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .resources-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: var(--light-text);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .resource-category {
+            margin-bottom: 3rem;
+        }
+
+        .resource-category h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .resource-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(126, 63, 212, 0.05) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: var(--hover-transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: var(--glow-effect), inset 0 0 20px rgba(0, 212, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .resource-card:hover::before {
+            left: 100%;
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: var(--hover-transition);
+        }
+
+        .resource-card:hover .resource-icon {
+            color: var(--neon-blue);
+            transform: scale(1.2);
+        }
+
+        .resource-card h3 {
+            color: var(--neon-cyan);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .resource-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-card a {
+            display: inline-block;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--hover-transition);
+            position: relative;
+        }
+
+        .resource-card a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: var(--hover-transition);
+        }
+
+        .resource-card a:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-effect);
+        }
+
+        .resource-card a:hover::after {
+            width: 100%;
+        }
+
+        .resource-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem 0;
+        }
+
+        .resource-images img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: var(--hover-transition);
+        }
+
+        .resource-images img:hover {
+            box-shadow: var(--glow-effect);
+            transform: scale(1.02);
+        }
+
+        .educational-note {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(126, 63, 212, 0.1) 100%);
+            border-left: 4px solid var(--neon-cyan);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem auto;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .educational-note h3 {
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .educational-note p {
+            color: var(--light-text);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ===========================
+           FOOTER
+           =========================== */
+        footer {
+            background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            border-top: 2px solid var(--neon-blue);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: var(--hover-transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--neon-blue);
+            text-shadow: var(--glow-effect);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===========================
+           ANIMATIONS
+           =========================== */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* ===========================
+           RESPONSIVE DESIGN
+           =========================== */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .content-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .content-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                display: block;
+            }
+
+            .hero {
+                padding: 2.5rem 1rem;
+                margin-top: 140px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .content-section h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================
+         HEADER & NAVIGATION
+         =========================== -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i> AI-Cyber Hub
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vapt.html">VAPT</a></li>
+                    <li><a href="wapt.html">WAPT</a></li>
+                    <li><a href="Networking.html">Networking</a></li>
+                    <li><a href="ai-security.html">AI Security</a></li>
+                    <li><a href="#vapt-resources">Learning Resources</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===========================
+         HERO SECTION
+         =========================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vulnerability Assessment & Penetration Testing</h1>
+            <p>Master VAPT Methodologies and Tools for Security Testing</p>
+        </div>
+    </section>
+
+    <!-- ===========================
+         MAIN CONTENT
+         =========================== -->
+    <main>
+        <!-- What is VAPT Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-search-plus"></i> What is VAPT?</h2>
+            <p>
+                Vulnerability Assessment and Penetration Testing (VAPT) is a comprehensive security testing methodology 
+                used to identify, analyze, and exploit security weaknesses in an organization's IT infrastructure, 
+                applications, and networks. VAPT combines two distinct but complementary approaches to provide a 
+                holistic view of security posture.
+            </p>
+            <p>
+                This systematic approach helps organizations understand their security vulnerabilities before malicious 
+                actors can exploit them, allowing for proactive remediation and risk mitigation.
+            </p>
+        </section>
+
+        <!-- VA vs PT Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-exchange-alt"></i> Vulnerability Assessment vs Penetration Testing</h2>
+            
+            <h3>Vulnerability Assessment (VA)</h3>
+            <ul>
+                <li><strong>Definition:</strong> Automated or manual scanning to identify known vulnerabilities</li>
+                <li><strong>Scope:</strong> Focuses on finding as many vulnerabilities as possible</li>
+                <li><strong>Depth:</strong> Does not exploit vulnerabilities, only identifies them</li>
+                <li><strong>Tools:</strong> Nessus, Qualys, OpenVAS</li>
+                <li><strong>Output:</strong> Comprehensive list of vulnerabilities with severity levels</li>
+            </ul>
+
+            <h3>Penetration Testing (PT)</h3>
+            <ul>
+                <li><strong>Definition:</strong> Manual testing that simulates real-world attacks to exploit vulnerabilities</li>
+                <li><strong>Scope:</strong> Focuses on exploiting vulnerabilities to assess real impact</li>
+                <li><strong>Depth:</strong> Goes deeper by attempting to gain unauthorized access</li>
+                <li><strong>Tools:</strong> Metasploit, Burp Suite, Custom scripts</li>
+                <li><strong>Output:</strong> Detailed report of successful exploits and business impact</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Key Difference:</strong> VA finds vulnerabilities, while PT exploits them to demonstrate real-world impact.
+            </div>
+        </section>
+
+        <!-- VAPT Methodology Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-tasks"></i> VAPT Methodology - Key Steps</h2>
+            
+            <h3>1. Reconnaissance (Information Gathering)</h3>
+            <p>
+                Collect information about the target system, network, and applications. This includes identifying 
+                IP addresses, domains, open ports, and software versions using tools like Nmap and Whois.
+            </p>
+
+            <h3>2. Scanning and Enumeration</h3>
+            <p>
+                Perform vulnerability scanning to identify known vulnerabilities, misconfigurations, and weak security 
+                controls. Tools like Nessus and Qualys automatically scan for known CVEs.
+            </p>
+
+            <h3>3. Analysis and Assessment</h3>
+            <p>
+                Analyze scan results to determine which vulnerabilities are exploitable and their potential impact. 
+                Prioritize vulnerabilities based on severity and business context.
+            </p>
+
+            <h3>4. Exploitation and Testing</h3>
+            <p>
+                Manually attempt to exploit identified vulnerabilities to confirm they are real and demonstrate their 
+                potential business impact. This step requires specialized knowledge and ethical considerations.
+            </p>
+
+            <h3>5. Reporting and Remediation</h3>
+            <p>
+                Document all findings with detailed explanations, severity ratings, and recommended fixes. Provide 
+                remediation guidance and work with the client to address vulnerabilities.
+            </p>
+        </section>
+
+        <!-- VAPT Tools Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-toolbox"></i> Common VAPT Tools</h2>
+            
+            <div class="tools-grid">
+                <!-- Nmap Tool -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-network-wired"></i> Nmap</h4>
+                    <p>
+                        Network mapper used for network discovery and security auditing. Identifies open ports, 
+                        services, and operating systems. Essential for reconnaissance phase.
+                    </p>
+                </div>
+
+                <!-- Metasploit Tool -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-rocket"></i> Metasploit</h4>
+                    <p>
+                        Penetration testing framework containing thousands of exploits. Used to test systems for 
+                        vulnerabilities and gain unauthorized access in controlled environments.
+                    </p>
+                </div>
+
+                <!-- Nessus Tool -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-search"></i> Nessus</h4>
+                    <p>
+                        Industry-leading vulnerability scanner that identifies security issues, compliance problems, 
+                        and misconfigurations. Provides comprehensive scanning and detailed reports.
+                    </p>
+                </div>
+
+                <!-- Burp Suite Tool -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-code"></i> Burp Suite</h4>
+                    <p>
+                        Web application security testing tool. Identifies vulnerabilities in web applications through 
+                        manual and automated testing. Essential for WAPT and API security testing.
+                    </p>
+                </div>
+
+                <!-- Qualys Tool -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-cloud"></i> Qualys</h4>
+                    <p>
+                        Cloud-based vulnerability management platform. Provides continuous scanning, compliance tracking, 
+                        and threat prioritization across global infrastructure.
+                    </p>
+                </div>
+
+                <!-- OpenVAS Tool -->
+                <div class="tool-card">
+                    <h4><i class="fas fa-lock-open"></i> OpenVAS</h4>
+                    <p>
+                        Open-source vulnerability scanner offering comprehensive vulnerability testing. Free alternative 
+                        to commercial tools with active community support.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-world Use Cases Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-globe"></i> Real-World Use Cases</h2>
+            
+            <h3>Banking and Financial Institutions</h3>
+            <p>
+                Banks perform regular VAPT to ensure compliance with financial regulations (PCI-DSS, HIPAA) and protect 
+                sensitive customer data. Penetration testing helps identify attack vectors before real threats exploit them.
+            </p>
+
+            <h3>E-commerce Platforms</h3>
+            <p>
+                Online retailers conduct VAPT to protect customer payment information, personal data, and ensure secure 
+                transactions. Web application penetration testing is critical for identifying SQL injection and XSS vulnerabilities.
+            </p>
+
+            <h3>Healthcare Systems</h3>
+            <p>
+                Healthcare providers use VAPT to protect patient data and ensure HIPAA compliance. Medical systems are 
+                high-value targets, making regular security testing essential.
+            </p>
+
+            <h3>Government and Defense</h3>
+            <p>
+                Government agencies conduct intensive penetration testing to identify vulnerabilities before nation-state 
+                actors or cyber criminals exploit them. This is critical for national security.
+            </p>
+        </section>
+
+        <!-- Importance Section -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-star"></i> Importance in Cybersecurity</h2>
+            
+            <ul>
+                <li><strong>Proactive Defense:</strong> Identifies vulnerabilities before attackers discover them</li>
+                <li><strong>Compliance:</strong> Meets regulatory requirements (ISO 27001, PCI-DSS, HIPAA, SOC 2)</li>
+                <li><strong>Risk Mitigation:</strong> Quantifies security risks in business impact terms</li>
+                <li><strong>Business Continuity:</strong> Prevents security breaches that could halt operations</li>
+                <li><strong>Data Protection:</strong> Safeguards sensitive customer and business data</li>
+                <li><strong>Security Awareness:</strong> Helps organizations understand their security posture</li>
+                <li><strong>Cost-Effective:</strong> Fixing vulnerabilities proactively is cheaper than recovering from breaches</li>
+                <li><strong>Trust and Reputation:</strong> Demonstrates commitment to security to stakeholders</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Industry Statistic:</strong> Organizations that conduct regular VAPT reduce their breach risk by up to 40% 
+                compared to those that don't perform security testing.
+            </div>
+        </section>
+    </main>
+
+    <!-- ===========================         EXTERNAL RESOURCES SECTION
+         =========================== -->
+    <section id="vapt-resources" class="resources-section fade-in">
+        <h2><i class="fas fa-book-open"></i> External Resources for Deep Learning</h2>
+        <p class="resources-intro">
+            Curated, high-quality external links to trusted cybersecurity educational resources. Explore official documentation,
+            free PDFs, lab platforms, and vulnerability databases to deepen your VAPT knowledge beyond classroom material.
+        </p>
+
+        <!-- Category 1: Official Guides and Documentation -->
+        <div class="resource-category">
+            <h3><i class="fas fa-file-contract"></i> Official Guides & Documentation</h3>
+            <div class="resource-cards-grid">
+                <div class="resource-card">
+                    <i class="fas fa-book resource-icon"></i>
+                    <h3>OWASP Testing Guide</h3>
+                    <p>Comprehensive guide for penetration testing methodologies, test cases, and vulnerability assessment techniques.</p>
+                    <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-list-check resource-icon"></i>
+                    <h3>OWASP Top 10</h3>
+                    <p>Essential reference for the 10 most critical web application security risks, updated regularly based on industry data.</p>
+                    <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-file-pdf resource-icon"></i>
+                    <h3>NIST Penetration Testing Guide (PDF)</h3>
+                    <p>Government standard for penetration testing execution, planning, and validation procedures by NIST.</p>
+                    <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-115.pdf" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-certificate resource-icon"></i>
+                    <h3>PTES Penetration Testing Standard</h3>
+                    <p>Professional industry standard defining the methodology, metrics, and reporting for penetration testing engagements.</p>
+                    <a href="http://www.pentest-standard.org/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 2: Free Hands-On Practice Platforms -->
+        <div class="resource-category">
+            <h3><i class="fas fa-laptop-code"></i> Hands-On Practice Platforms</h3>
+            <div class="resource-cards-grid">
+                <div class="resource-card">
+                    <i class="fas fa-gamepad resource-icon"></i>
+                    <h3>TryHackMe</h3>
+                    <p>Interactive platform with guided cybersecurity learning paths, challenges, and lab environments for hands-on practice.</p>
+                    <a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-chess resource-icon"></i>
+                    <h3>Hack The Box</h3>
+                    <p>Advanced penetration testing lab platform featuring vulnerable machines and real-world security challenges.</p>
+                    <a href="https://www.hackthebox.com" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-flask resource-icon"></i>
+                    <h3>PortSwigger Web Security Academy</h3>
+                    <p>Free online training with interactive labs covering web security topics, from basics to advanced techniques.</p>
+                    <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-key resource-icon"></i>
+                    <h3>OverTheWire</h3>
+                    <p>Community-driven platform offering security puzzles, wargames, and training exercises for learners of all levels.</p>
+                    <a href="https://overthewire.org" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 3: Vulnerability Databases -->
+        <div class="resource-category">
+            <h3><i class="fas fa-database"></i> Vulnerability Databases</h3>
+            <div class="resource-cards-grid">
+                <div class="resource-card">
+                    <i class="fas fa-bug resource-icon"></i>
+                    <h3>CVE Database</h3>
+                    <p>Common Vulnerabilities and Exposures database maintained by MITRE. The official source for vulnerability information.</p>
+                    <a href="https://cve.mitre.org" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-code resource-icon"></i>
+                    <h3>Exploit Database</h3>
+                    <p>Repository of public exploits, shellcode, and proof-of-concept code for security researchers and penetration testers.</p>
+                    <a href="https://www.exploit-db.com" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-shield resource-icon"></i>
+                    <h3>NVD (National Vulnerability Database)</h3>
+                    <p>U.S. government repository of vulnerability management data maintained by NIST with comprehensive CVE details.</p>
+                    <a href="https://nvd.nist.gov" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 4: Free Books and PDFs -->
+        <div class="resource-category">
+            <h3><i class="fas fa-book-reader"></i> Free Books & PDFs</h3>
+            <div class="resource-cards-grid">
+                <div class="resource-card">
+                    <i class="fas fa-feather resource-icon"></i>
+                    <h3>The Web Application Hacker's Handbook</h3>
+                    <p>Industry-leading reference covering web application security vulnerabilities, testing techniques, and attack methodologies.</p>
+                    <a href="https://portswigger.net/web-security/web-application-hackers-handbook" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-book-medical resource-icon"></i>
+                    <h3>OWASP Testing Guide (PDF)</h3>
+                    <p>Complete PDF version of OWASP Testing Guide with detailed testing procedures and security validation methods.</p>
+                    <a href="https://owasp.org/www-pdf-archive/OWASP_Testing_Guide_v4.pdf" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-scroll resource-icon"></i>
+                    <h3>Penetration Testing Execution Standard</h3>
+                    <p>Comprehensive reference guide for planning, executing, and reporting penetration testing engagements professionally.</p>
+                    <a href="http://www.pentest-standard.org/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 5: Tools Official Documentation -->
+        <div class="resource-category">
+            <h3><i class="fas fa-wrench"></i> Tools Official Documentation</h3>
+            <div class="resource-cards-grid">
+                <div class="resource-card">
+                    <i class="fas fa-network-wired resource-icon"></i>
+                    <h3>Nmap Documentation</h3>
+                    <p>Official documentation for Nmap, the industry-standard network scanning and host discovery tool.</p>
+                    <a href="https://nmap.org/book/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-crosshairs resource-icon"></i>
+                    <h3>Metasploit Documentation</h3>
+                    <p>Complete guide to Metasploit Framework, the leading penetration testing exploitation platform.</p>
+                    <a href="https://docs.metasploit.com/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-tools resource-icon"></i>
+                    <h3>Burp Suite Documentation</h3>
+                    <p>Official documentation for Burp Suite, the essential web application security testing toolkit.</p>
+                    <a href="https://portswigger.net/burp/documentation" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-wave-square resource-icon"></i>
+                    <h3>Wireshark Documentation</h3>
+                    <p>Official guide to Wireshark, the world's foremost network protocol analyzer for traffic inspection.</p>
+                    <a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener noreferrer">Open Resource →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Path Images -->
+        <div class="resource-images">
+            <img src="../images/vapt-learning-path.png" alt="VAPT Learning Path">
+            <img src="../images/penetration-testing-process.png" alt="Penetration Testing Process">
+        </div>
+
+        <!-- Educational Note -->
+        <div class="educational-note">
+            <h3><i class="fas fa-graduation-cap"></i> Educational Purpose Notice</h3>
+            <p>
+                These resources are provided strictly for educational and ethical cybersecurity learning. All knowledge and skills
+                gained through these materials must be used responsibly and legally. Students are encouraged to practice only in authorized
+                lab environments such as TryHackMe and Hack The Box. Unauthorized access to computer systems is illegal.
+                Always obtain proper authorization before conducting any security testing.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===========================         FOOTER
+         =========================== -->
+    <footer id="contact">
+        <div class="footer-container">
+            <!-- Project Info -->
+            <div class="footer-section">
+                <h5>Project Information</h5>
+                <p><strong>Project Name:</strong> AI-Powered Cybersecurity Learning Hub</p>
+                <p><strong>Course:</strong> Cybersecurity and Advanced Networking</p>
+                <p><strong>Year:</strong> 2026</p>
+            </div>
+
+            <!-- Student Info -->
+            <div class="footer-section">
+                <h5>Student Details</h5>
+                <p><strong>Student Name:</strong> [Your Name]</p>
+                <p><strong>College Name:</strong> [Your College Name]</p>
+                <p><strong>Email:</strong> student@college.edu</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h5>Quick Links</h5>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="vapt.html">VAPT</a></p>
+                <p><a href="career/Roadmap.html">Roadmap</a></p>
+                <p><a href="placement/Interview Question.html">Interview Prep</a></p>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h5>Contact</h5>
+                <p><i class="fas fa-envelope"></i> Email: contact@aicyberhub.edu</p>
+                <p><i class="fas fa-phone"></i> Phone: +1 (XXX) XXX-XXXX</p>
+                <p><i class="fas fa-map-marker-alt"></i> Location: [City, Country]</p>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI-Powered Cybersecurity Learning Hub. All rights reserved.</p>
+            <p>Built with <i class="fas fa-heart" style="color: #ff0066;"></i> using AI and Modern Web Technologies</p>
+            <p>Designed for Educational Purposes | College Project</p>
+        </div>
+    </footer>
+
+    <!-- ===========================
+         JAVASCRIPT FOR INTERACTIVITY
+         =========================== -->
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Mobile menu toggle functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
+
+        menuToggle.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.style.display = 'none';
+            });
+        });
+
+        // Scroll effect on header
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll <= 0) {
+                header.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.boxShadow = '0 10px 40px rgba(0, 212, 255, 0.2)';
+            }
+        });
+
+        console.log('%c VAPT - Cybersecurity Learning Page', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>

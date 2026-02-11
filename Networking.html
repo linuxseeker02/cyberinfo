@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags for Responsive Design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Networking Fundamentals - OSI Model, TCP/IP, and Network Security">
+    <meta name="keywords" content="Networking, OSI Model, TCP/IP, Network Security, Protocols">
+    <meta name="author" content="AI-Cyber Learning Project">
+    <title>Networking Fundamentals - AI-Powered Cybersecurity Learning Hub</title>
+    
+    <!-- Google Fonts for Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1729 100%); color: #e0e0e0; line-height: 1.6; }
+        :root { --dark-blue: #0a0e27; --dark-gray: #1a1f3a; --neon-blue: #00d4ff; --neon-cyan: #00ffff; --light-text: #e0e0e0; --hover-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); --glow-effect: 0 0 20px rgba(0, 212, 255, 0.3); --shadow-effect: 0 10px 40px rgba(0, 0, 0, 0.5); }
+        html { scroll-behavior: smooth; }
+        header { background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%); padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: var(--shadow-effect); border-bottom: 2px solid var(--neon-blue); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 2rem; flex-wrap: wrap; }
+        nav a { color: var(--light-text); text-decoration: none; font-size: 0.95rem; font-weight: 500; position: relative; transition: var(--hover-transition); text-transform: uppercase; letter-spacing: 1px; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--neon-blue); transition: var(--hover-transition); }
+        nav a:hover { color: var(--neon-cyan); text-shadow: var(--glow-effect); }
+        nav a:hover::after { width: 100%; }
+        .menu-toggle { display: none; background: none; border: none; color: var(--neon-blue); font-size: 1.5rem; cursor: pointer; }
+        .hero { margin-top: 80px; padding: 6rem 2rem; text-align: center; background: linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(126, 63, 212, 0.1) 50%, rgba(0, 212, 255, 0.1) 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23007a99" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>'); position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%); border-radius: 50%; animation: float 6s ease-in-out infinite; }
+        .hero::after { content: ''; position: absolute; bottom: -50%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(126, 63, 212, 0.1) 0%, transparent 70%); border-radius: 50%; animation: float 8s ease-in-out infinite reverse; }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; animation: slideInDown 0.8s ease-out; }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 1rem; background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan), #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-transform: uppercase; letter-spacing: 2px; }
+        .hero p { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--neon-cyan); margin-bottom: 2rem; font-weight: 300; }
+        main { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+        .content-section { margin-bottom: 3rem; background: rgba(26, 31, 58, 0.6); padding: 2rem; border-radius: 10px; border: 1px solid rgba(0, 212, 255, 0.2); backdrop-filter: blur(10px); transition: var(--hover-transition); }
+        .content-section:hover { border-color: var(--neon-blue); box-shadow: var(--glow-effect); }
+        .content-section h2 { font-family: 'Orbitron', sans-serif; color: var(--neon-cyan); font-size: 2rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 2px; position: relative; padding-bottom: 1rem; }
+        .content-section h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: linear-gradient(90deg, var(--neon-blue), transparent); }
+        .content-section h3 { color: var(--neon-blue); font-size: 1.5rem; margin-top: 1.5rem; margin-bottom: 1rem; font-family: 'Poppins', sans-serif; }
+        .content-section p { color: var(--light-text); line-height: 1.8; margin-bottom: 1rem; }
+        .content-section ul { list-style: none; margin: 1rem 0; padding-left: 0; }
+        .content-section li { color: var(--light-text); margin-bottom: 0.8rem; padding-left: 2rem; position: relative; }
+        .content-section li::before { content: '▸'; position: absolute; left: 0; color: var(--neon-blue); font-weight: bold; }
+        .osi-layer { background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(126, 63, 212, 0.08) 100%); border-left: 4px solid var(--neon-blue); padding: 1.2rem; margin: 1rem 0; border-radius: 5px; transition: var(--hover-transition); }
+        .osi-layer:hover { border-left-color: var(--neon-cyan); box-shadow: var(--glow-effect); }
+        .osi-layer h4 { color: var(--neon-cyan); margin-bottom: 0.5rem; font-family: 'Poppins', sans-serif; }
+        .osi-layer p { margin: 0; }
+        .device-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+        .device-card { background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(126, 63, 212, 0.05) 100%); border: 2px solid rgba(0, 212, 255, 0.3); padding: 1.5rem; border-radius: 10px; transition: var(--hover-transition); }
+        .device-card:hover { border-color: var(--neon-cyan); transform: translateY(-5px); box-shadow: var(--glow-effect); }
+        .device-card h4 { color: var(--neon-cyan); font-size: 1.2rem; margin-bottom: 0.8rem; font-family: 'Poppins', sans-serif; }
+        .device-card p { color: var(--light-text); font-size: 0.95rem; }
+        .highlight-box { background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(126, 63, 212, 0.1) 100%); border-left: 4px solid var(--neon-blue); padding: 1.5rem; margin: 1.5rem 0; border-radius: 5px; }
+        .highlight-box strong { color: var(--neon-cyan); }
+        footer { background: linear-gradient(90deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%); border-top: 2px solid var(--neon-blue); padding: 3rem 2rem 1.5rem; margin-top: 3rem; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h5 { color: var(--neon-cyan); margin-bottom: 1rem; font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-section p, .footer-section a { color: var(--light-text); font-size: 0.9rem; line-height: 1.8; text-decoration: none; transition: var(--hover-transition); }
+        .footer-section a:hover { color: var(--neon-blue); text-shadow: var(--glow-effect); }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(0, 212, 255, 0.2); color: var(--light-text); font-size: 0.9rem; }
+        .footer-bottom p { margin: 0.5rem 0; }
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+        @media (max-width: 768px) { nav a { font-size: 0.8rem; } main { padding: 2rem 1rem; } }
+        @media (max-width: 480px) { .header-container { flex-direction: column; gap: 1rem; } nav ul { flex-direction: column; } .hero h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i> AI-Cyber Hub
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vapt.html">VAPT</a></li>
+                    <li><a href="wapt.html">WAPT</a></li>
+                    <li><a href="Networking.html">Networking</a></li>
+                    <li><a href="ai-security.html">AI Security</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Networking Fundamentals for Cybersecurity</h1>
+            <p>Understand OSI Model, TCP/IP, and Network Security</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-network-wired"></i> What is Computer Networking?</h2>
+            <p>Computer networking is the practice of connecting computers and other devices to share resources, exchange information, and enable communication. Networks are fundamental to modern business, education, and personal computing.</p>
+            <p>Networks can be classified by size (LAN, WAN, MAN), topology (bus, star, ring, mesh), and ownership (public, private, hybrid). Understanding networking principles is essential for cybersecurity professionals to identify vulnerabilities and defend against network-based attacks.</p>
+        </section>
+
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-layers"></i> The OSI Model - 7 Layers</h2>
+            <p>The Open Systems Interconnection (OSI) model is a conceptual framework that standardizes the functions of a networking system into 7 abstraction layers. Each layer serves a specific function and communicates with layers above and below it.</p>
+
+            <div class="osi-layer">
+                <h4>Layer 7: Application Layer</h4>
+                <p><strong>Function:</strong> User applications and services (HTTP, FTP, SMTP, Telnet, DNS)<br><strong>Security Concerns:</strong> Application-level attacks, SQL injection, XSS</p>
+            </div>
+
+            <div class="osi-layer">
+                <h4>Layer 6: Presentation Layer</h4>
+                <p><strong>Function:</strong> Data formatting, encryption, compression<br><strong>Security Concerns:</strong> Encryption standards, certificate validation</p>
+            </div>
+
+            <div class="osi-layer">
+                <h4>Layer 5: Session Layer</h4>
+                <p><strong>Function:</strong> Manages sessions, dialogue control, synchronization<br><strong>Security Concerns:</strong> Session hijacking, session fixation attacks</p>
+            </div>
+
+            <div class="osi-layer">
+                <h4>Layer 4: Transport Layer</h4>
+                <p><strong>Function:</strong> End-to-end communication (TCP, UDP)<br><strong>Security Concerns:</strong> Port scanning, DDoS attacks, TCP hijacking</p>
+            </div>
+
+            <div class="osi-layer">
+                <h4>Layer 3: Network Layer</h4>
+                <p><strong>Function:</strong> Routing, logical addressing, path determination<br><strong>Security Concerns:</strong> IP spoofing, routing attacks, ICMP tunneling</p>
+            </div>
+
+            <div class="osi-layer">
+                <h4>Layer 2: Data Link Layer</h4>
+                <p><strong>Function:</strong> Physical addressing (MAC), frame formatting, switching<br><strong>Security Concerns:</strong> MAC spoofing, ARP attacks, VLAN hopping</p>
+            </div>
+
+            <div class="osi-layer">
+                <h4>Layer 1: Physical Layer</h4>
+                <p><strong>Function:</strong> Transmission of raw bits over physical medium<br><strong>Security Concerns:</strong> Physical tapping, signal jamming</p>
+            </div>
+        </section>
+
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-server"></i> Network Devices</h2>
+            <div class="device-grid">
+                <div class="device-card">
+                    <h4><i class="fas fa-wifi"></i> Router</h4>
+                    <p>Directs traffic between networks using Layer 3 (Network Layer). Uses routing tables to determine best path for packets.</p>
+                </div>
+                <div class="device-card">
+                    <h4><i class="fas fa-sitemap"></i> Switch</h4>
+                    <p>Forwards frames between network segments within a LAN using Layer 2 (Data Link Layer) MAC addresses.</p>
+                </div>
+                <div class="device-card">
+                    <h4><i class="fas fa-shield-alt"></i> Firewall</h4>
+                    <p>Monitors and controls incoming/outgoing network traffic based on security rules. Can be hardware or software.</p>
+                </div>
+                <div class="device-card">
+                    <h4><i class="fas fa-hdd"></i> Gateway</h4>
+                    <p>Provides interface between different networks or protocols. Acts as entry/exit point for network traffic.</p>
+                </div>
+                <div class="device-card">
+                    <h4><i class="fas fa-compress"></i> Proxy Server</h4>
+                    <p>Acts as intermediary between clients and servers. Can filter requests, cache content, and hide IPs.</p>
+                </div>
+                <div class="device-card">
+                    <h4><i class="fas fa-lock"></i> VPN Gateway</h4>
+                    <p>Creates encrypted tunnels for secure remote access. Protects traffic over public networks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-lock"></i> Network Security Basics</h2>
+            <h3>Firewalls</h3>
+            <ul>
+                <li><strong>Stateless Firewalls:</strong> Filter packets based on static rules without remembering connections</li>
+                <li><strong>Stateful Firewalls:</strong> Track connection states and allow/deny based on session context</li>
+                <li><strong>Application Layer Firewalls:</strong> Inspect application-level protocols and content</li>
+            </ul>
+            <h3>VPNs (Virtual Private Networks)</h3>
+            <ul>
+                <li><strong>Purpose:</strong> Create secure, encrypted connections over public networks</li>
+                <li><strong>Protocols:</strong> OpenVPN, IPsec, L2TP, PPTP</li>
+                <li><strong>Use Cases:</strong> Remote access, site-to-site connectivity, anonymity</li>
+            </ul>
+            <h3>Intrusion Detection Systems (IDS)</h3>
+            <ul>
+                <li><strong>NIDS:</strong> Network-based IDS monitors traffic patterns for attacks</li>
+                <li><strong>HIDS:</strong> Host-based IDS monitors individual system activities</li>
+                <li><strong>Methods:</strong> Signature-based and anomaly-based detection</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Defense in Depth:</strong> Use multiple layers of security (firewalls, IDS, VPN, encryption) for comprehensive network protection.
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h5>Project Information</h5>
+                <p><strong>Project Name:</strong> AI-Powered Cybersecurity Learning Hub</p>
+                <p><strong>Course:</strong> Cybersecurity and Advanced Networking</p>
+                <p><strong>Year:</strong> 2026</p>
+            </div>
+            <div class="footer-section">
+                <h5>Student Details</h5>
+                <p><strong>Student Name:</strong> [Your Name]</p>
+                <p><strong>College Name:</strong> [Your College Name]</p>
+                <p><strong>Email:</strong> student@college.edu</p>
+            </div>
+            <div class="footer-section">
+                <h5>Quick Links</h5>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="Networking.html">Networking</a></p>
+                <p><a href="career/Roadmap.html">Roadmap</a></p>
+                <p><a href="placement/Interview Question.html">Interview Prep</a></p>
+            </div>
+            <div class="footer-section">
+                <h5>Contact</h5>
+                <p><i class="fas fa-envelope"></i> Email: contact@aicyberhub.edu</p>
+                <p><i class="fas fa-phone"></i> Phone: +1 (XXX) XXX-XXXX</p>
+                <p><i class="fas fa-map-marker-alt"></i> Location: [City, Country]</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI-Powered Cybersecurity Learning Hub. All rights reserved.</p>
+            <p>Built with <i class="fas fa-heart" style="color: #ff0066;"></i> using AI and Modern Web Technologies</p>
+            <p>Designed for Educational Purposes | College Project</p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => observer.observe(element));
+
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
+        menuToggle.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'none' ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => { nav.style.display = 'none'; });
+        });
+
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            header.style.boxShadow = currentScroll <= 0 ? '0 10px 40px rgba(0, 0, 0, 0.5)' : '0 10px 40px rgba(0, 212, 255, 0.2)';
+        });
+
+        console.log('%c Networking Fundamentals - Cybersecurity Learning Page', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>
